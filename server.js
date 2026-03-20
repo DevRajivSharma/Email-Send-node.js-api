@@ -1,11 +1,19 @@
 import "dotenv/config";
 import express from "express";
 import multer from "multer";
+import cors from "cors";
 import { sendEmail, sendBulkEmails, verifyConnection } from "./emailService.js";
 
 const app = express();
 const upload = multer({ storage: multer.memoryStorage() });
 
+// ─── CORS ─────────────────────────────────────────────────────────────────────
+app.use(cors({
+  origin: process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(",")
+    : "*",
+  methods: ["GET", "POST"],
+}));
 app.use(express.json());
 
 // ─── Health Check ─────────────────────────────────────────────────────────────
