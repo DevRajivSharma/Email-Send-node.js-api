@@ -1,0 +1,27 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Build files
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python (if using Django)
+__pycache__/
+*.pyc
+db.sqlite3
+
+# IDE files
+.vscode/
+.idea/
